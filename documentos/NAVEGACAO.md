@@ -6,21 +6,21 @@
 
 | Aba | Vai para |
 |---|---|
-| Início | tela_01_inicio.html |
-| Observar | tela_03_observar.html |
-| Rotas | tela_04_rotas.html |
-| Contrato | tela_05_contrato.html |
-| Versões | tela_06_versoes.html |
-| Testes | tela_07_testes.html |
-| Simulador | tela_08_simulador.html |
-| Acesso | tela_09_acesso.html |
-| Gerar código | tela_10_gerar.html |
-| Manual | tela_11_manual.html |
-| Monitor | tela_12_monitor.html |
-| Universal | tela_13_universal.html |
-| Grafo | tela_14_grafo.html |
-| Config. | tela_15_configuracoes.html |
-| Ajuda F1 | tela_16_ajuda.html |
+| Início | [tela_01_inicio.html](../programa/prototipo/tela_01_inicio.html) |
+| Observar | [tela_03_observar.html](../programa/prototipo/tela_03_observar.html) |
+| Rotas | [tela_04_rotas.html](../programa/prototipo/tela_04_rotas.html) |
+| Contrato | [tela_05_contrato.html](../programa/prototipo/tela_05_contrato.html) |
+| Versões | [tela_06_versoes.html](../programa/prototipo/tela_06_versoes.html) |
+| Testes | [tela_07_testes.html](../programa/prototipo/tela_07_testes.html) |
+| Simulador | [tela_08_simulador.html](../programa/prototipo/tela_08_simulador.html) |
+| Acesso | [tela_09_acesso.html](../programa/prototipo/tela_09_acesso.html) |
+| Gerar código | [tela_10_gerar.html](../programa/prototipo/tela_10_gerar.html) |
+| Manual | [tela_11_manual.html](../programa/prototipo/tela_11_manual.html) |
+| Monitor | [tela_12_monitor.html](../programa/prototipo/tela_12_monitor.html) |
+| Universal | [tela_13_universal.html](../programa/prototipo/tela_13_universal.html) |
+| Grafo | [tela_14_grafo.html](../programa/prototipo/tela_14_grafo.html) |
+| Config. | [tela_15_configuracoes.html](../programa/prototipo/tela_15_configuracoes.html) |
+| Ajuda F1 | [tela_16_ajuda.html](../programa/prototipo/tela_16_ajuda.html) |
 
 ## Barra lateral (igual em todas as telas)
 
