@@ -1,0 +1,140 @@
+on:
+  - pull_request
+permissions:
+  contents: read
+name: CI
+jobs:
+  build:
+    strategy:
+      matrix:
+        go-version: [oldstable, stable]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go-version }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go build ./...
+      - run: go -C examples build ./...
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          check-latest: true
+      - run: make test
+  generate:
+    container:
+      image: ghcr.io/grpc-ecosystem/grpc-gateway/build-env:latest@sha256:552025b1a8bc2fbcbbc61de19b21f9b921fe83b5e642594bdfe639d9606ab259
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        # Required with newer versions of Git
+        # https://github.com/actions/checkout/issues/766
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: make install
+      - run: make clean
+      - run: make generate
+      - run: go mod tidy
+      - run: go -C examples mod tidy
+        # Make newly generated files visible with intent-to-add, and diff against HEAD
+        # so staged and unstaged changes are both checked.
+      - run: >-
+          git add -N . &&
+          git diff --exit-code HEAD
+  bazel:
+    container:
+      image: ghcr.io/grpc-ecosystem/grpc-gateway/build-env:latest@sha256:552025b1a8bc2fbcbbc61de19b21f9b921fe83b5e642594bdfe639d9606ab259
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/vscode/.cache/_grpc_gateway_bazel
+          key: v2-bazel-output-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'repositories.bzl') }}
+          restore-keys: |
+            v2-bazel-output-${{ hashFiles('.bazelversion') }}-
+            v2-bazel-output-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/vscode/.cache/bazel_repo
+          key: v2-bazel-repo-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'repositories.bzl') }}
+          restore-keys: |
+            v2-bazel-repo-${{ hashFiles('.bazelversion') }}-
+            v2-bazel-repo-
+        # Required with newer versions of Git
+        # https://github.com/actions/checkout/issues/766
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Configure bazel
+        run:
+          | # put .bazelrc in $HOME so that it's read before project's .bazelrc
+          cat > /home/vscode/.bazelrc << EOF
+          startup --output_base=/home/vscode/.cache/_grpc_gateway_bazel
+          build --repository_cache=/home/vscode/.cache/bazel_repo
+          build --@io_bazel_rules_go//go/config:race
+          # Workaround https://github.com/bazelbuild/bazel/issues/3645
+          # See https://docs.bazel.build/versions/0.23.0/command-line-reference.html
+          build --local_ram_resources=7168 # Github runners have 7G of memory
+          build --local_cpu_resources=2    # Github runners have 2 vCPU
+          EOF
+      - name: Check that Bazel BUILD files are up-to-date
+        run: bazel run //:gazelle && git add -N . && git diff --exit-code HEAD
+      - name: Check that repositories.bzl is up-to-date
+        run: |
+          bazel run //:gazelle -- update-repos -from_file=go.mod -to_macro=repositories.bzl%go_repositories -prune &&
+          git add -N . && git diff --exit-code HEAD
+      - name: Check formatting of Bazel BUILD files
+        run: bazel run //:buildifier && git add -N . && git diff --exit-code HEAD
+      - name: Run tests with Bazel
+        run: bazel test //...
+  gorelease:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          check-latest: true
+      - run: go tool gorelease -base=v2.34.0
+  proto_lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          check-latest: true
+      - run: make install
+      - run: PATH=$PATH:~/go/bin buf build
+      - run: PATH=$PATH:~/go/bin buf lint
+      - run: PATH=$PATH:~/go/bin buf format -w && git add -N . && git diff --exit-code HEAD
+      - run: PATH=$PATH:~/go/bin buf breaking --path protoc-gen-openapiv2/ --against 'https://github.com/grpc-ecosystem/grpc-gateway.git#branch=main'
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          check-latest: true
+      - run: go tool staticcheck ./...
+        # The examples module has no staticcheck tool directive, so run the binary
+        # pinned in the root go.mod against it.
+      - run: cd examples && "$(go -C .. tool -n staticcheck)" ./...

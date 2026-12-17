@@ -1,0 +1,4 @@
+Origem: https://github.com/grpc-ecosystem/grpc-gateway
+Licença: BSD-3-Clause
+Baixado em: 17/11/2026 19:00 (zip do GitHub, sem executar nada)
+gRPC to JSON proxy generator following the gRPC HTTP spec

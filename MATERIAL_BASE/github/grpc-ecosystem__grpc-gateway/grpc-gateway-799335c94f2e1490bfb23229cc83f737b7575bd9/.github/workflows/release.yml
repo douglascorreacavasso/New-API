@@ -1,0 +1,76 @@
+on:
+  push:
+    tags:
+      - v2.[0-9]+.[0-9]+
+  # For testing the workflow before pushing a tag
+  # This will run goreleaser with --snapshot and test the
+  # SLSA generator.
+  # Optionally provide a tag to run goreleaser against that
+  # specific tag (e.g. to re-run a failed release).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Git tag to release (e.g. v2.29.0). Leave empty for a snapshot build.'
+        required: false
+        type: string
+permissions:
+  contents: read
+name: release
+jobs:
+  goreleaser:
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          check-latest: true
+      - name: Generate goreleaser args
+        id: args
+        run: |
+          set -euo pipefail
+          args='release --clean'
+          tag='${{ inputs.tag }}'
+          if [[ "$GITHUB_REF" != refs/tags/* ]] && [[ -z "$tag" ]]; then
+            args+=' --snapshot'
+          fi
+          echo "args=$args" >> $GITHUB_OUTPUT
+          if [[ -n "$tag" ]]; then
+            echo "GORELEASER_CURRENT_TAG=$tag" >> $GITHUB_ENV
+          fi
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7
+        id: run-goreleaser
+        with:
+          args: ${{ steps.args.outputs.args }}
+          distribution: goreleaser # or 'goreleaser-pro'
+          version: "~> v2" # or 'latest', 'nightly', semver
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate subject
+        id: hash
+        env:
+          ARTIFACTS: "${{ steps.run-goreleaser.outputs.artifacts }}"
+        run: |
+          set -euo pipefail
+
+          checksum_file=$(echo "$ARTIFACTS" | jq -r '.[] | select (.type=="Checksum") | .path')
+          echo "hashes=$(cat $checksum_file | base64 -w0)" >> $GITHUB_OUTPUT
+  provenance:
+    needs: [goreleaser]
+    permissions:
+      actions: read # To read the workflow path.
+      id-token: write # To sign the provenance.
+      contents: write # To add assets to a release.
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      compile-generator: true # Workaround for https://github.com/slsa-framework/slsa-github-generator/issues/1163
+      base64-subjects: "${{ needs.goreleaser.outputs.hashes }}"
+      upload-assets: ${{ github.event_name == 'push' || inputs.tag != '' }} # upload to a new release when pushing via tag or when a tag is provided via workflow_dispatch
