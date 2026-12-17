@@ -1,0 +1,35 @@
+name: Three native perception engines
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/OTA
+          ref: 99ee1e1a63238aa1937b9e65790381cdd9e1e8af
+          path: .fixtures/ota
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/OCROTA
+          ref: a6156b3dee1a1511656d94ceee77ef635467f6f0
+          path: .fixtures/ocrota
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes
+          ref: 8de8064189e3db5d4ed72ce90cc4d367725fc008
+          path: .fixtures/votra
+          persist-credentials: false
+      - run: pip install numpy Pillow opencv-python-headless scipy 'scikit-image>=0.25,<0.27'
+      - run: python programa/test_perception_integration.py
+        env:
+          PERCEPTION_FIXTURES: ${{ github.workspace }}/.fixtures

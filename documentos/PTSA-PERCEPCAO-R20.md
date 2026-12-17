@@ -1,0 +1,2 @@
+# R20 — integração convergente
+Pinos atualizados para as branches conciliadas e smoke de todas as nove operações R17, serviços nativos Python. Não é integração das interfaces gráficas nem da totalidade dos motores. Pinos: 99ee1e1a63238aa1937b9e65790381cdd9e1e8af, a6156b3dee1a1511656d94ceee77ef635467f6f0, 8de8064189e3db5d4ed72ce90cc4d367725fc008.
