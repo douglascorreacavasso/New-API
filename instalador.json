@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.NewAPI",
   "nome": "New-API",
-  "versao": "1.0.0",
+  "versao": "0.1.0",
   "modo": "web",
   "executavel": "New-API.exe",
   "web": {
