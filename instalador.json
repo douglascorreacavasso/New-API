@@ -7,6 +7,6 @@
   "web": {
     "raiz": ".",
     "indice": "index.html",
-    "excluir": ["scripts", "instalador.json"]
+    "excluir": ["scripts", "instalador.json", "MATERIAL_BASE", "documentos", "ferramentas_instalador", "GERAR_INSTALADOR.bat"]
   }
 }

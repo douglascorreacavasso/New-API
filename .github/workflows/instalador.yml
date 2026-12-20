@@ -13,7 +13,7 @@ permissions:
   contents: write
 jobs:
   instalador:
-    uses: douglascorreacavasso/DOCUMENTA-O-BASE/.github/workflows/instalador-windows.yml@2890c5b6b3367fbe87b897a5f908b93dbfa8c1d0
+    uses: douglascorreacavasso/DOCUMENTA-O-BASE/.github/workflows/instalador-windows.yml@14c64307148e30866dcea2457375d168713e9808
     with:
-      ref_central: 2890c5b6b3367fbe87b897a5f908b93dbfa8c1d0
+      ref_central: 14c64307148e30866dcea2457375d168713e9808
       publicar: ${{ github.event_name != 'pull_request' }}
