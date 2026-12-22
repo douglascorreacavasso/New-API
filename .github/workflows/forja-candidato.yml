@@ -1,0 +1,76 @@
+name: Forja Digital — candidato local
+on:
+  push:
+    branches: [experimento/new-api-operacional-v01]
+    paths: ['programa/candidato/**', '.github/workflows/forja-candidato.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/experimento/new-api-operacional-v01'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: programa/candidato
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -v
+      - run: python -B -m unittest discover -v -s auditoria
+  windows-installer:
+    if: github.ref == 'refs/heads/experimento/new-api-operacional-v01'
+    runs-on: windows-latest
+    needs: test
+    defaults:
+      run:
+        working-directory: programa/candidato
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build console launcher and separate per-user setup
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check pyinstaller==6.16.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B packaging/icon.py
+          python -m PyInstaller --noconfirm --clean --onefile --console --name Forja-Digital --icon packaging/forja.ico --add-data "web:web" --hidden-import local.adapters --hidden-import learning server.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $compiler = ${env:ProgramFiles(x86)} + '\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $compiler)) {
+            choco install innosetup --version 6.7.1 -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          if ((Get-AuthenticodeSignature $compiler).Status -ne 'Valid') { throw 'Inno Setup compiler signature could not be verified' }
+          & $compiler 'packaging\ForjaCandidato.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install, verify actual localhost app and remove on disposable runner
+        shell: pwsh
+        run: |
+          $setup = (Get-Item 'dist\Forja-Digital-Candidato-0.1.0-Windows-x64.exe').FullName
+          $target = Join-Path $env:RUNNER_TEMP 'forja-candidato-qa'
+          $options = @('/VERYSILENT','/SUPPRESSMSGBOXES','/SP-','/NORESTART','/NOCLOSEAPPLICATIONS',"/DIR=`"$target`"")
+          $i = Start-Process $setup -WindowStyle Hidden -Wait -PassThru -ArgumentList $options
+          if ($i.ExitCode -ne 0) { throw "CI installation failed: $($i.ExitCode)" }
+          & "$target\Forja-Digital.exe" --self-test | Tee-Object -FilePath 'dist\qa-localhost.txt'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $u = Start-Process "$target\unins000.exe" -WindowStyle Hidden -Wait -PassThru -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOCLOSEAPPLICATIONS'
+          if ($u.ExitCode -ne 0 -or (Test-Path "$target\Forja-Digital.exe")) { throw "CI uninstall failed" }
+          Add-Content 'dist\qa-localhost.txt' 'Per-user clean install and uninstall passed on CI runner.'
+          (Get-FileHash -Algorithm SHA256 $setup).Hash.ToLowerInvariant() | Set-Content 'dist\setup-sha256.txt'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forja-Digital-Candidato-Windows-x64
+          if-no-files-found: error
+          path: |
+            programa/candidato/dist/Forja-Digital-Candidato-0.1.0-Windows-x64.exe
+            programa/candidato/dist/setup-sha256.txt
+            programa/candidato/dist/qa-localhost.txt

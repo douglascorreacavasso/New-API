@@ -1,0 +1,31 @@
+test_cancelled (local.test_adapters.AllowedReceipts.test_cancelled) ... ok
+test_defensive_copy (local.test_adapters.AllowedReceipts.test_defensive_copy) ... ok
+test_exact_fixed_set (local.test_adapters.AllowedReceipts.test_exact_fixed_set) ... ok
+test_replay (local.test_adapters.AllowedReceipts.test_replay) ... ok
+test_unknown_and_additional_fields (local.test_adapters.AllowedReceipts.test_unknown_and_additional_fields) ... ok
+test_holdout (test_learning.Tests.test_holdout) ... ok
+test_policy (test_learning.Tests.test_policy) ... ok
+test_bounded_fifo_and_cooperative_cancel (test_server.ForjaTests.test_bounded_fifo_and_cooperative_cancel) ... ok
+test_capabilities_and_openapi (test_server.ForjaTests.test_capabilities_and_openapi) ... ok
+test_failure_is_sanitized (test_server.ForjaTests.test_failure_is_sanitized) ... ok
+test_fixed_adapters_through_http (test_server.ForjaTests.test_fixed_adapters_through_http) ... ok
+test_input_validation (test_server.ForjaTests.test_input_validation) ... ok
+test_real_completion_and_rollback_conflict (test_server.ForjaTests.test_real_completion_and_rollback_conflict) ... ok
+test_scoped_token (test_server.ForjaTests.test_scoped_token) ... ok
+test_token_and_origin (test_server.ForjaTests.test_token_and_origin) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.392s
+
+OK
+test_bound_verification_rejects_mutated_claim (test_evidence_boundary.Boundary.test_bound_verification_rejects_mutated_claim) ... ok
+test_default_verifier_denies (test_evidence_boundary.Boundary.test_default_verifier_denies) ... ok
+test_rollback_not_replay (test_evidence_boundary.Boundary.test_rollback_not_replay) ... ok
+test_capabilities_token (test_http_boundary.HTTPBoundary.test_capabilities_token) ... ok
+test_openapi_local (test_http_boundary.HTTPBoundary.test_openapi_local) ... ok
+test_unsupported_operation_readonly_failure (test_http_boundary.HTTPBoundary.test_unsupported_operation_readonly_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.200s
+
+OK
