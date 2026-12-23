@@ -21,3 +21,7 @@ python -B programa/mini-bim/route.py --pacto-file /caminho/pacto.py --port 8771
 ```
 
 Abra http://127.0.0.1:8771 e escolha uma fixture. A página estática sem servidor é uma prévia e não dispara a prova. No servidor local só os recursos da mesa estão disponíveis; o portal e a Máquina têm seu próprio endereço. Encerrar Ctrl+C. Rollback: manter base anterior (main não alterada); nenhuma instalação criada.
+
+## Prova final (CI real)
+
+[Execução 51323495252](https://github.com/douglascorreacavasso/New-API/actions/runs/51323495252) verde no commit eb67d58e19250925024a520812fb06bacae09882: 60/60 núcleo reiterados e 9/9 Chromium (conexão, alerta tipado, revisão, seis papéis, bloqueio crítico, recibo, export habilitado, responsividade e zero erros de página). [Artefato](https://github.com/douglascorreacavasso/New-API/actions/runs/51323495252/artifacts/17656474881), 485982 bytes, SHA256 5d9055c078eb637a588c80889a53971d886ba0fe2c7ceff85491ab52c6928eb8: resultados JSON e quatro capturas Chromium de tarefa, papéis, recibo e mobile. Não se alega avaliação visual pericial das capturas. Leitura Git pós-publicação confirma as fontes HTML, CSS e Python exatas. O protótipo da Máquina anterior está preservado.
