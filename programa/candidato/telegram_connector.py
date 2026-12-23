@@ -1,6 +1,7 @@
 """Telegram Bot API connector for the opt-in New API candidate.
 Only official Bot API methods, no account/session automation."""
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -77,7 +78,7 @@ class TelegramConnector:
         self.allow_send=allow_send
         self.allow_poll=allow_poll
         # A local owner-only directory is required by deployment instructions.
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS outbound(id TEXT PRIMARY KEY, digest TEXT NOT NULL, state TEXT NOT NULL, message_id INTEGER)")
     def call(self, method, payload, ctx):
         for attempt in range(2):
@@ -119,7 +120,7 @@ class TelegramConnector:
         if not p["text"].strip(): return {"ok":False,"code":"empty_message"}
         d=hashlib.sha256(json.dumps([p["chat_id"],p["text"]],ensure_ascii=False).encode()).hexdigest()
         key=p["idempotency_key"]
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row=db.execute("SELECT digest,state,message_id FROM outbound WHERE id=?",(key,)).fetchone()
             if row:
@@ -131,10 +132,10 @@ class TelegramConnector:
             r=self.call("sendMessage",{"chat_id":self.chat,"text":p["text"]},ctx)
             mid=r["message_id"]
         except ApiFailure as e:
-            with sqlite3.connect(self.ledger) as db:
+            with closing(sqlite3.connect(self.ledger)) as db, db:
                 db.execute("UPDATE outbound SET state=? WHERE id=?",("uncertain" if e.status==0 else "rejected",key))
             return failure(e)
-        with sqlite3.connect(self.ledger) as db:
+        with closing(sqlite3.connect(self.ledger)) as db, db:
             db.execute("UPDATE outbound SET state='sent',message_id=? WHERE id=?",(mid,key))
         return {"ok":True,"message_id":mid,"replayed":False}
     def operations(self):
