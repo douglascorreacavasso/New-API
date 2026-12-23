@@ -1,0 +1,69 @@
+name: Mini-BIM declared routing R1
+on:
+  push:
+    branches: [candidate/mini-bim-roteamento-r1]
+    paths: ['programa/mini-bim/**','.github/workflows/mini-bim-r1.yml']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact PACTO static proof
+        uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MOTRIZ-Fabrica-de-Motores
+          ref: f45c321d0f52a65fa420fc2e84634b5d180f49d1
+          path: pacto-src
+          persist-credentials: false
+      - name: Runtime A/B and loopback
+        run: python -B programa/mini-bim/test_route.py --pacto-file pacto-src/experiencias/pacto-r1/pacto.py --output "$RUNNER_TEMP/bim-routing-proof.json"
+      - name: Browser on hosted runner only
+        run: |
+          python -m pip install playwright==1.51.1
+          python -m playwright install --with-deps chromium
+      - name: Browser functional fixture
+        run: |
+          python -B programa/mini-bim/route.py --pacto-file pacto-src/experiencias/pacto-r1/pacto.py --port 8771 &
+          S=$!
+          trap 'kill "$S" || true' EXIT
+          python - <<'PY'
+          import os,json,time,urllib.request
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          url='http://127.0.0.1:8771'
+          for _ in range(30):
+           try:urllib.request.urlopen(url+'/api/contract',timeout=1);break
+           except OSError:time.sleep(.2)
+          checks={};errors=[]
+          with sync_playwright() as p:
+           b=p.chromium.launch();page=b.new_page(viewport={'width':1440,'height':900})
+           page.on('pageerror',lambda e:errors.append(str(e)))
+           page.goto(url);page.locator('#connection').filter(has_text='Fixture local conectada').wait_for()
+           checks['connected']=page.locator('#run').is_enabled()
+           page.locator('#run').click();page.locator('#outcome').filter(has_text='qualified').wait_for()
+           checks['alert_typed']=page.locator('#trace').filter(has_text='alert_to_typed_task').count()==1
+           page.screenshot(path=os.path.join(os.environ['RUNNER_TEMP'],'bim-task.png'),full_page=True)
+           page.locator('#fixture').select_option('echo');page.locator('#run').click();page.locator('#tries').filter(has_text='2').wait_for()
+           checks['echo_review']=page.locator('#trace li').filter(has_text='review_required').count()==2
+           page.locator('button[data-panel=roles]').click();checks['six_roles']=page.locator('.grid div').count()==6
+           page.screenshot(path=os.path.join(os.environ['RUNNER_TEMP'],'bim-roles.png'),full_page=True)
+           page.locator('button[data-panel=task]').click();page.locator('#fixture').select_option('critical');page.locator('#run').click();page.locator('#outcome').filter(has_text='critical_gate').wait_for()
+           checks['critical_blocked']=page.locator('#gate').inner_text()=='Bloqueado'
+           page.locator('button[data-panel=proof]').click();checks['receipt']=page.locator('#receipt').filter(has_text='receipt_sha256').count()==1
+           checks['export']=page.locator('#export').is_enabled()
+           page.screenshot(path=os.path.join(os.environ['RUNNER_TEMP'],'bim-receipt.png'),full_page=True)
+           page.set_viewport_size({'width':390,'height':844});page.locator('button[data-panel=task]').click()
+           box=page.locator('.workspace').bounding_box();checks['mobile']=box['x']>=0 and box['x']+box['width']<=390
+           page.screenshot(path=os.path.join(os.environ['RUNNER_TEMP'],'bim-mobile.png'),full_page=True)
+           checks['no_page_errors']=not errors;b.close()
+          o={'checks':checks,'passed':all(checks.values()),'errors':errors};print(json.dumps(o));Path(os.environ['RUNNER_TEMP'],'bim-browser-proof.json').write_text(json.dumps(o,indent=2));assert all(checks.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Mini-BIM-routing-R1-proof
+          path: |
+            ${{ runner.temp }}/bim-*.json
+            ${{ runner.temp }}/bim-*.png
