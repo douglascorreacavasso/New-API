@@ -1,0 +1,58 @@
+name: Máquina de Integração R1
+on:
+  push:
+    branches: ["candidate/maquina-integracao-r1"]
+    paths: ["programa/integracao/**", ".github/workflows/maquina-integracao-r1.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: maquina-integracao-r1
+  cancel-in-progress: true
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact ECO author-owned source
+        uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MOTRIZ-Fabrica-de-Motores
+          ref: b7d5206a0f1d61c960220101b72b2efe4ba90fc2
+          path: pinned-eco
+          sparse-checkout: motores/eco/0.1.0
+      - name: Exact PACTO static candidate
+        uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MOTRIZ-Fabrica-de-Motores
+          ref: f45c321d0f52a65fa420fc2e84634b5d180f49d1
+          path: pinned-pacto
+          sparse-checkout: experiencias/pacto-r1
+      - name: Actual cross-runtime fixture
+        run: python3 -B programa/integracao/test_bridge.py --eco-root pinned-eco/motores/eco/0.1.0 --pacto-file pinned-pacto/experiencias/pacto-r1/pacto.py --out "$RUNNER_TEMP/integ-core-proof.json"
+      - name: Browser test dependencies on hosted runner only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save playwright@1.51.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium
+      - name: Real browser local fixture and screenshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B programa/integracao/serve.py --eco-root pinned-eco/motores/eco/0.1.0 --pacto-file pinned-pacto/experiencias/pacto-r1/pacto.py --port 8769 > "$RUNNER_TEMP/integ-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl --silent --fail http://127.0.0.1:8769/api/contract >/dev/null && break; sleep 1; done
+          PW_MODULE="$RUNNER_TEMP/pw/node_modules/playwright" node programa/integracao/test_ui.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NewAPI-Maquina-Integracao-R1-proof
+          path: |
+            ${{ runner.temp }}/integ-core-proof.json
+            ${{ runner.temp }}/integ-ui-proof.json
+            ${{ runner.temp }}/integ-contract.png
+            ${{ runner.temp }}/integ-prova.png
+            ${{ runner.temp }}/integ-cascade.png
+            ${{ runner.temp }}/integ-mobile.png
+          retention-days: 14
