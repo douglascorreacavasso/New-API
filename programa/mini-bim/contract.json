@@ -1,0 +1,49 @@
+{
+  "schema": "newapi.mini_bim.route/1",
+  "version": "1.0.0",
+  "mode": "fixture_only",
+  "roles": [
+    "Analista",
+    "Arquiteto",
+    "ANF",
+    "Forja",
+    "Lab",
+    "Qualifica"
+  ],
+  "manager": "Gerente",
+  "guard": "Guarda de Beco",
+  "mar": "score demonstrativo sem aprendizado",
+  "review_limit": 2,
+  "gates": {
+    "critical_minimum": 1,
+    "observation_minimum": 0.5,
+    "production": false
+  },
+  "inputs": {
+    "alert": "boolean",
+    "case": "boolean",
+    "possible": "boolean",
+    "kind": [
+      "analysis",
+      "architecture",
+      "gap",
+      "proposal",
+      "laboratory",
+      "quality"
+    ],
+    "responses": "bounded enum",
+    "critical": "bounded boolean list",
+    "coverage": "number 0..1",
+    "observation": "boolean"
+  },
+  "output": [
+    "status",
+    "typed_task",
+    "trace",
+    "attempts",
+    "critical_pass",
+    "mar",
+    "receipt_sha256",
+    "rollback_preserved"
+  ]
+}
