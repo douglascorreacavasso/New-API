@@ -1,0 +1,250 @@
+{
+  "schema": "newapi.mini_bim.ab/1",
+  "fixed_before_engine": true,
+  "cases": [
+    {
+      "id": "alert",
+      "input": {
+        "alert": true,
+        "case": false,
+        "possible": true,
+        "kind": "gap",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "qualified"
+    },
+    {
+      "id": "echo",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "echo",
+          "no_answer",
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "qualified"
+    },
+    {
+      "id": "impossible",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": false,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "happy",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "qualified"
+    },
+    {
+      "id": "critical",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          false,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "observation",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 0.5,
+        "observation": true
+      },
+      "expected": "observed"
+    },
+    {
+      "id": "low_obs",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 0.49,
+        "observation": true
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "partial",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 0.5,
+        "observation": false
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "echo_limit",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "echo",
+          "echo",
+          "echo"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "forja",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "proposal",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "qualified"
+    },
+    {
+      "id": "missing_case",
+      "input": {
+        "alert": false,
+        "case": false,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          true
+        ],
+        "coverage": 1,
+        "observation": false
+      },
+      "expected": "abstain"
+    },
+    {
+      "id": "observation_critical",
+      "input": {
+        "alert": false,
+        "case": true,
+        "possible": true,
+        "kind": "analysis",
+        "responses": [
+          "solution"
+        ],
+        "critical": [
+          true,
+          true,
+          false
+        ],
+        "coverage": 0.5,
+        "observation": true
+      },
+      "expected": "abstain"
+    }
+  ]
+}
