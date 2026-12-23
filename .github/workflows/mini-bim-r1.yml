@@ -21,7 +21,7 @@ jobs:
         run: python -B programa/mini-bim/test_route.py --pacto-file pacto-src/experiencias/pacto-r1/pacto.py --output "$RUNNER_TEMP/bim-routing-proof.json"
       - name: Browser on hosted runner only
         run: |
-          python -m pip install playwright==1.51.1
+          python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - name: Browser functional fixture
         run: |
