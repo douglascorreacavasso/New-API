@@ -1,0 +1,10 @@
+{
+  "chromium": "151.0.7922.34",
+  "pages_navigated": 17,
+  "auth": "reject_then_connect",
+  "jobs": "read/rename/rollback/read/cancel",
+  "contract_download": true,
+  "mobile_px": 390,
+  "page_errors": 0,
+  "external_requests": 0
+}
