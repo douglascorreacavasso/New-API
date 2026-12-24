@@ -1,0 +1,24 @@
+{
+  "program": "NEWAPI",
+  "checks": {
+    "2200_verified_no_old_2048_cut": true,
+    "full_negative_positive_evidence_page": true,
+    "12_candidates_scored_not_dispatched": true,
+    "recommendation_guard_separate": true,
+    "unverified_still_refused": true,
+    "rollback_replay_refused": true,
+    "capacity_configurable_and_explicit": true,
+    "baseline_holdout_not_retrained": true
+  },
+  "passed": 8,
+  "total": 8,
+  "source_pins": {
+    "learning.py": {
+      "before": "ddfb88bf585dc31fcc6b2020b9e3f2051c24ff87891d33115dd865d37a8f3dbf",
+      "after": "06cf36626af78b408233aa565eece759be649a66a0bdd0802d4a7e4e2dfba9f8"
+    }
+  },
+  "original_files_unchanged": true,
+  "candidate_only": true,
+  "no_promotion": true
+}
