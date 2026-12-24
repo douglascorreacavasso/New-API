@@ -109,3 +109,4 @@ def status_session(preflight,api=None):
         return status(preflight)
     op=api.Operation(STATUS,"Consultar identidade e health do n8n existente",api.object_schema({}),check,False,"CCS pinned local destination only")
     return api.LocalServer(0,operations=[op],scope=[STATUS])
+

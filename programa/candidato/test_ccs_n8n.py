@@ -101,3 +101,4 @@ class Backup(unittest.TestCase):
             with self.assertRaises(ValueError):restore(path,"b"*64,check)
             with self.assertRaises(ValueError):restore(path,h,lambda _:False)
 if __name__=="__main__":unittest.main()
+

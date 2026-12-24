@@ -34,3 +34,4 @@ def restore(path,expected_file_sha256,verify):
     candidate._seen=set(d["seen"]);candidate._proofs=set(d["proofs"])
     if snapshot(candidate)!=obj:raise ValueError("backup_roundtrip")
     return candidate
+
