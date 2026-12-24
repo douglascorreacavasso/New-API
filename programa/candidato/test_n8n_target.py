@@ -72,6 +72,14 @@ class Cases(unittest.TestCase):
   with self.assertRaises(ValueError):draft_bundle(p,f,DRAFT,"ccs",1,r["digest"],False)
   b=draft_bundle(p,f,DRAFT,"ccs",1,r["digest"],True)
   self.assertEqual(b["deployment"],"not_sent");self.assertEqual(b["workflow_sha256"],digest(DRAFT));self.assertEqual(b["workflow"],DRAFT)
+ def test_native_ccs_empty_metadata_preserved(self):
+  p=profile();f=Fake();f.health="ok";r=preflight(p,f)
+  draft={**DRAFT,"pinData":{},"tags":[]}
+  b=draft_bundle(p,f,draft,"ccs",1,r["digest"],True)
+  self.assertEqual(b["workflow"],draft)
+  self.assertEqual(b["workflow_sha256"],digest(draft))
+  for w in ({**draft,"pinData":{"node":[{"json":{"x":1}}]}},{**draft,"tags":[{"id":"x"}]},{**draft,"unknown":True}):
+   with self.assertRaises(ValueError):draft_bundle(p,f,w,"ccs",1,r["digest"],True)
 class LocalHTTP(unittest.TestCase):
  def setUp(self):
   self.seen=[];self.redirect=False;self.bad=False

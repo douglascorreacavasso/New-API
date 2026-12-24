@@ -129,7 +129,7 @@ def draft_bundle(p,transport,workflow,project_id,revision,expected_digest,confir
     with LOCK:
         proof=preflight(p,transport,podman)
         if confirmation_invalid(confirmed,expected_digest,proof) or not ID.fullmatch(project_id) or type(revision) is not int or revision<1:fail()
-        if not isinstance(workflow,dict) or set(workflow)!={"name","nodes","connections","settings","active"} or workflow["active"] is not False or not isinstance(workflow["name"],str) or not isinstance(workflow["nodes"],list) or not workflow["nodes"] or not isinstance(workflow["connections"],dict) or not isinstance(workflow["settings"],dict):fail()
+        if not isinstance(workflow,dict) or not {"name","nodes","connections","settings","active"}.issubset(workflow) or set(workflow)-{"name","nodes","connections","settings","active","pinData","tags"} or workflow.get("pinData",{})!={} or workflow.get("tags",[])!=[] or workflow["active"] is not False or not isinstance(workflow["name"],str) or not isinstance(workflow["nodes"],list) or not workflow["nodes"] or not isinstance(workflow["connections"],dict) or not isinstance(workflow["settings"],dict):fail()
         def inspect(v):
             if isinstance(v,dict):
                 for k,x in v.items():
