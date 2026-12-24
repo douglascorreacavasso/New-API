@@ -1,0 +1,46 @@
+--- before/learning.py
++++ candidate/learning.py
+@@ -8,7 +8,9 @@
+     return isinstance(x,str) and re.fullmatch(r'[a-z][a-z0-9-]{0,39}',x) is not None
+ 
+ class EvidenceGraph:
+-    def __init__(self, verify=lambda _:False):
++    def __init__(self, verify=lambda _:False, max_records=8192):
++        if type(max_records) is not int or not 1<=max_records<=1000000:raise ValueError('Explicit exploratory memory budget')
++        self.max_records=max_records
+         self._verify=verify
+         self._edges=[]
+         self._seen=set()
+@@ -21,7 +23,7 @@
+         if not all(isinstance(event[k],str) and re.fullmatch('[a-f0-9]{64}',event[k]) for k in ('id','receipt')):return False
+         if type(event['success']) is not bool:return False
+         event=event.copy()
+-        if len(self._seen)>=2048 or event['id'] in self._seen or event['receipt'] in self._proofs:return False
++        if len(self._seen)>=self.max_records or event['id'] in self._seen or event['receipt'] in self._proofs:return False
+         try:
+             if self._verify(event.copy()) is not True:return False
+         except Exception:return False
+@@ -34,7 +36,7 @@
+         return True
+ 
+     def snapshot(self):
+-        return {'revision':len(self._edges),'accepted':len(self._seen),'edges':[e.copy() for e in self._edges]}
++        return {'revision':len(self._edges),'accepted':len(self._seen),'capacity':self.max_records,'remaining':self.max_records-len(self._seen),'edges':[e.copy() for e in self._edges]}
+ 
+     def scores(self,contract,condition,candidates):
+         out={}
+@@ -51,6 +53,14 @@
+             out[c]={'score':baseline*(1-weight)+local*weight,'baseline':baseline,'families':m,'weight':weight}
+         return out
+ 
++    def explore_scores(self,contract,condition,candidates,offset=0,limit=64):
++        if not token(contract) or not token(condition) or type(candidates) is not list or not 1<=len(candidates)<=100000 or not all(token(c) for c in candidates) or len(set(candidates))!=len(candidates) or type(offset) is not int or not 0<=offset<=len(candidates) or type(limit) is not int or not 1<=limit<=256:
++            raise ValueError('Invalid analysis page')
++        batch=candidates[offset:offset+limit]
++        return {'scope':'shadow analysis; no handler invocation','revision':len(self._edges),'total':len(candidates),'next':offset+limit if offset+limit<len(candidates) else None,'scores':self.scores(contract,condition,batch),'action':None}
++    def evidence_page(self,offset=0,limit=100):
++        if type(offset) is not int or not 0<=offset<=len(self._edges) or type(limit) is not int or not 1<=limit<=1000:raise ValueError('Invalid page')
++        return {'revision':len(self._edges),'total':len(self._edges),'next':offset+limit if offset+limit<len(self._edges) else None,'edges':[e.copy() for e in self._edges[offset:offset+limit]],'action':None}
+     def recommend(self,contract,condition,candidates):
+         if not token(contract) or not token(condition) or not isinstance(candidates,list) or not 2<=len(candidates)<=8 or not all(token(c) for c in candidates) or len(set(candidates))!=len(candidates):
+             return {'status':'abstain','reason':'invalid-query','action':None}
