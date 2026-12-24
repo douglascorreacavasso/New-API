@@ -299,10 +299,14 @@ class LocalServer(ThreadingHTTPServer):
     request_queue_size = 16
     daemon_threads = True
 
-    def __init__(self, port=0, operations=None, token=None, scope=None):
+    def __init__(self, port=0, operations=None, token=None, scope=None, enable_contract_editor=False):
         self.slots = threading.BoundedSemaphore(16)
         self.token = token or secrets.token_urlsafe(32)
         self.scope = frozenset(scope) if scope is not None else None
+        self.contract_editor = None
+        if enable_contract_editor:
+            from contract_editor_recovery import ContractStore
+            self.contract_editor = ContractStore(validate, encode)
         self.engine = Engine(registry() if operations is None else operations)
         try:
             if self.scope is not None and not self.scope <= self.engine.operations.keys():
@@ -339,7 +343,10 @@ class Handler(BaseHTTPRequestHandler):
     timeout = 3
     assets = {"/":("index.html","text/html; charset=utf-8"),
               "/app.js":("app.js","text/javascript; charset=utf-8"),
-              "/style.css":("style.css","text/css; charset=utf-8")}
+              "/style.css":("style.css","text/css; charset=utf-8"),
+              "/contracts-editor":("contracts-editor.html","text/html; charset=utf-8"),
+              "/contracts-editor.js":("contracts-editor.js","text/javascript; charset=utf-8"),
+              "/contracts-editor.css":("contracts-editor.css","text/css; charset=utf-8")}
 
     def log_message(self, *_):
         pass
@@ -400,11 +407,15 @@ class Handler(BaseHTTPRequestHandler):
         if self.command in ("GET","DELETE") and length not in (None,"0"):
             fail(400, "invalid_body", "Método sem corpo.")
         if self.command == "GET" and self.path in self.assets:
+            if self.path.startswith("/contracts-editor") and self.server.contract_editor is None:
+                fail(404, "not_found", "Rota não disponível.")
             file, mime = self.assets[self.path]
             try:
                 raw = (BASE/"web"/file).read_bytes()
             except FileNotFoundError:
                 fail(404, "asset_unavailable", "Recurso visual não incluído.")
+            if self.path == "/" and self.server.contract_editor is not None:
+                raw=raw.replace(b'<button id="access"',b'<a href="/contracts-editor" class="tool">Editor de contratos (candidato)</a><button id="access"',1)
             self.reply(200, raw, mime)
             return
         supplied = self.one("Authorization") or ""
@@ -412,6 +423,17 @@ class Handler(BaseHTTPRequestHandler):
             fail(401, "authentication_required", "Token local necessário.")
         engine = self.server.engine
         scope = self.server.scope
+        if self.path == "/api/contracts-editor" or self.path.startswith("/api/contracts-editor/"):
+            if self.server.contract_editor is None:
+                fail(404, "not_found", "Rota não disponível.")
+            if scope is not None:
+                fail(403, "operation_scope", "Token restrito não habilita editor.")
+            from contract_editor_recovery import EditorFault
+            try:
+                status, result = self.server.contract_editor.dispatch(self.command,self.path,self.body() if self.command=="POST" else None)
+            except EditorFault as e:
+                fail(e.status,e.code,e.message)
+            return self.reply(status,result)
         if self.command == "GET" and self.path == "/api/capabilities":
             return self.reply(200, {"operations":[op.describe() for op in engine.operations.values() if scope is None or op.id in scope]})
         if self.command == "GET" and self.path == "/openapi.json":
@@ -490,13 +512,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=0, help="porta loopback; 0 escolhe uma livre")
     parser.add_argument("--allow-operation", action="append", help="permita apenas IDs explícitos; repita para adicionar")
+    parser.add_argument("--contracts-editor", action="store_true", help="editor sintético de recuperação, opt-in, em memória")
     parser.add_argument("--self-test", action="store_true", help="exercita UI e fila local descartável sem imprimir token")
     args = parser.parse_args()
     if args.self_test:
         self_test()
         return
-    with LocalServer(port=args.port, scope=args.allow_operation) as app:
+    with LocalServer(port=args.port, scope=args.allow_operation, enable_contract_editor=args.contracts_editor) as app:
         print(f"Forja Digital: http://127.0.0.1:{app.server_port}/", flush=True)
+        if args.contracts_editor:
+            print(f"Editor sintético local: http://127.0.0.1:{app.server_port}/contracts-editor", flush=True)
         print(f"Token local (apenas nesta sessão): {app.token}", flush=True)
         try:
             app.serve_forever()

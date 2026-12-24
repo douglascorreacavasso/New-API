@@ -1,0 +1,96 @@
+{
+  "schema": "bim.newapi.r3_contract_editor_integration/1",
+  "source_r3": "c23ce1a51b69853a8c5c3bd618d2968f6c72e4bb",
+  "source_editor": "59d151ca5f958c2754785197110db8ea8adc0c89",
+  "common_base": "37da9d3a19ddb030a1fd24359d58b3ae32eb786c",
+  "source_r3_server_blob": "2cd6edc5bb2409cbec72f049665144bef8725874",
+  "checks": {
+    "test_bounded_fifo_and_cooperative_cancel (test_server.ForjaTests.test_bounded_fifo_and_cooperative_cancel)": true,
+    "test_capabilities_and_openapi (test_server.ForjaTests.test_capabilities_and_openapi)": true,
+    "test_failure_is_sanitized (test_server.ForjaTests.test_failure_is_sanitized)": true,
+    "test_fixed_adapters_through_http (test_server.ForjaTests.test_fixed_adapters_through_http)": true,
+    "test_input_validation (test_server.ForjaTests.test_input_validation)": true,
+    "test_real_completion_and_rollback_conflict (test_server.ForjaTests.test_real_completion_and_rollback_conflict)": true,
+    "test_scoped_token (test_server.ForjaTests.test_scoped_token)": true,
+    "test_token_and_origin (test_server.ForjaTests.test_token_and_origin)": true,
+    "test_holdout (test_learning.Tests.test_holdout)": true,
+    "test_policy (test_learning.Tests.test_policy)": true,
+    "test_roundtrip_and_no_overwrite (test_ccs_n8n.Backup.test_roundtrip_and_no_overwrite)": true,
+    "test_active_graph_not_ready (test_ccs_n8n.Verify.test_active_graph_not_ready)": true,
+    "test_actual_readonly_http_transport (test_ccs_n8n.Verify.test_actual_readonly_http_transport)": true,
+    "test_destination_shift (test_ccs_n8n.Verify.test_destination_shift)": true,
+    "test_http_entrypoint (test_ccs_n8n.Verify.test_http_entrypoint)": true,
+    "test_offline_no_get (test_ccs_n8n.Verify.test_offline_no_get)": true,
+    "test_readback (test_ccs_n8n.Verify.test_readback)": true,
+    "test_wrong_credential (test_ccs_n8n.Verify.test_wrong_credential)": true,
+    "test_wrong_graph (test_ccs_n8n.Verify.test_wrong_graph)": true,
+    "test_contract_refuses_external_and_closed_schema (test_contract_editor_recovery.EditorTests.test_contract_refuses_external_and_closed_schema)": true,
+    "test_experience_sanitized (test_contract_editor_recovery.EditorTests.test_experience_sanitized)": true,
+    "test_generated_client_real_import_and_validation (test_contract_editor_recovery.EditorTests.test_generated_client_real_import_and_validation)": true,
+    "test_native_boundary (test_contract_editor_recovery.EditorTests.test_native_boundary)": true,
+    "test_versions_cas_and_diff (test_contract_editor_recovery.EditorTests.test_versions_cas_and_diff)": true,
+    "test_status_scope_when_editor_flag_forced (test_contract_editor_r3.R3Integration.test_status_scope_when_editor_flag_forced)": true,
+    "test_status_without_real_n8n_or_key (test_contract_editor_r3.R3Integration.test_status_without_real_n8n_or_key)": true
+  },
+  "passed": 26,
+  "total": 26,
+  "unchanged_base_program_files": 71,
+  "changed": [
+    "candidato/server.py"
+  ],
+  "added": [
+    "candidato/contract_editor_recovery.py",
+    "candidato/test_contract_editor_r3.py",
+    "candidato/test_contract_editor_recovery.py",
+    "candidato/web/contracts-editor.css",
+    "candidato/web/contracts-editor.html",
+    "candidato/web/contracts-editor.js"
+  ],
+  "r3_program_sources_unchanged": {
+    "candidato/ccs_n8n.py": "9e1455f3289c96af9531096702d629eee06e3da61e333f521e3953d28a651249",
+    "candidato/learning_backup.py": "81ee25ad77a462a8e7f4d1889ec9c391f9efed68a5d328b8b3feaedf919148b0",
+    "candidato/test_ccs_n8n.py": "108badcd1db8759e4626c2860286fc735f664335d3f1bfd8c38598cf5d001ae6",
+    "integracao/bridge.py": "b0f433c2fa5bb1f8789013f18336f992d3a9d56237ebf37ab0c8cfb33598f6da",
+    "integracao/eco-worker.py": "d76ae50550efef59dcd98f92159f9b9b539541dd1658322a2f1c8dce1306d2a0",
+    "integracao/index.html": "5cc8cf9e4f73963177ab313debf674138b30dde0006fe41a9c5ecc89c5b4e349",
+    "integracao/integration.css": "bfb9d5fde8b6f7c06e3252607f9874c7e9f66de8db0d4a3018131b9d13a0487c",
+    "integracao/node-consumer.cjs": "679385def420ecac31c9ecdbab0748cd5ad7c6bdfd8e8784f52d8ca05a2f167b",
+    "integracao/serve.py": "b4f4dbe10964f89f8c0a5f3cb4b58fd21f65e001e39434db6817a7f87e6c766c",
+    "integracao/test_bridge.py": "e1d90c0aa166c65e5209e4b61f1bfa4b402c98682e980df45a9a40a8440f426b",
+    "integracao/test_numeric_guard.py": "12455d87f22bdbbd5d2df4a948f59acb93b8e4b1860d5fe3e99023f8054d47d1",
+    "integracao/test_ui.cjs": "0abb52394fe677435f831683f44bb3e41b3efe2cc195ca4f56440c1e166f0417",
+    "integracao/ui.js": "5757ef7afe73d3463e3408b75b5146c17e980059f153455d02a1264d05bf822a"
+  },
+  "editor_files": {
+    "candidato/server.py": {
+      "sha256": "871e9a286ce7c7452c9e5aef25003ca546d325e70ee182159392a8671140bef4",
+      "git_blob": "ba45c9cf06da484a3917868fe9a41106e1dfb71f"
+    },
+    "candidato/contract_editor_recovery.py": {
+      "sha256": "60c86d1cf6e9061b19a72d1cf98bab6be5c7640f6c96092ad0007c1abd1479c8",
+      "git_blob": "a03afa6e39bc2ed3d4035d91ba12b9c23b52cba3"
+    },
+    "candidato/test_contract_editor_r3.py": {
+      "sha256": "48a7d02a939a54c6c38e84da6c1ab055d9885df33d566c382add9cbd0b49a7dc",
+      "git_blob": "02c6e3f078c2d7e2adfba1e70aa650c0308db9cd"
+    },
+    "candidato/test_contract_editor_recovery.py": {
+      "sha256": "5c9affc4c41ce6b62e88a0701dcc31956177064783e00ac32c72c11b8c0b9de8",
+      "git_blob": "83345b492773e7c4f8dc363b28d0d47ea64335dd"
+    },
+    "candidato/web/contracts-editor.css": {
+      "sha256": "8de6a7da8f992da06e057dd109ea65cf86df013c5f1604591276515e9a628f3a",
+      "git_blob": "4cf083ebc395b7c30ac08fea1b77a6882989232b"
+    },
+    "candidato/web/contracts-editor.html": {
+      "sha256": "9c69daee4346290880bc2ec07e7037e655b3b8758dc427cad174b9e0ce825d9b",
+      "git_blob": "e9427313ffc880caec13bb75cf5c4756755c68e5"
+    },
+    "candidato/web/contracts-editor.js": {
+      "sha256": "f2558ccb5506ccb4c187155c0711177119b47a82cc79ec13de836980cf8e1b4f",
+      "git_blob": "d251634451ad6d135d8ccb44f561f74bf52f49cd"
+    }
+  },
+  "network": "loopback real fixture HTTP and patched n8n_get only, no Docker, CCS process, n8n instance, real credential, external API or GUI",
+  "scope": "opt-in editor integration and R3 server/status/readback/learning backup regression; no ECO/PACTO runtime rerun or app-wide homologation. Original historical V0.2 not found; UI previous egress gate failed due to endpoint protection, not rerun. No promotion."
+}
