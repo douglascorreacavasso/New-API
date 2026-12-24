@@ -7,7 +7,7 @@ def main():
  if hashlib.sha256(raw).hexdigest()!=ECO_SHA:raise ValueError("eco source pin")
  req=json.loads(sys.stdin.read(8193))
  v=req.get("values")
- if set(req)!={"schema","version","unit","values"} or req["schema"]!="newapi.eco.input/1" or req["version"]!="1.0.0" or req["unit"]!="mm" or not isinstance(v,list) or not 1<=len(v)<=64 or any(type(x) not in (int,float) or not math.isfinite(x) or abs(x)>1e6 for x in v):raise ValueError("request contract")
+ if set(req)!={"schema","version","unit","values"} or req["schema"]!="newapi.eco.input/1" or req["version"]!="1.0.0" or req["unit"]!="mm" or not isinstance(v,list) or not 1<=len(v)<=64 or any(type(x) not in (int,float) or abs(x)>1e6 or not math.isfinite(x) for x in v):raise ValueError("request contract")
  spec=importlib.util.spec_from_file_location("eco_pinned",p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
  result=m.executar({"valores":v},{"permutacoes":50,"desvios_corte":6.0,"janela":1})
  r=result.get("resultado")

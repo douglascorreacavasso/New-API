@@ -53,7 +53,7 @@ class Corridor:
    steps={"eco":"blocked","contract":"blocked","node":"blocked"};result=None;err=None;stage=None;roll=False
    request={"schema":"newapi.eco.input/1","version":"1.0.0","unit":"mm","values":values}
    try:
-    if scenario not in SCENARIOS or not isinstance(values,list) or not 1<=len(values)<=64 or any(type(x) not in (int,float) or not math.isfinite(x) or abs(x)>1e6 for x in values):raise ValueError("input_schema")
+    if not isinstance(scenario,str) or scenario not in SCENARIOS or not isinstance(values,list) or not 1<=len(values)<=64 or any(type(x) not in (int,float) or abs(x)>1e6 or not math.isfinite(x) for x in values):raise ValueError("input_schema")
     self.assert_sources()
     if file_sha(self.node)!=self.node_sha or file_sha(HERE/"eco-worker.py")!=self.worker_sha or file_sha(self.pacto_path)!=self.pacto_sha or scenario=="pin_mismatch":raise ValueError("artifact_pin")
     stage="eco";a,e=self._call([sys.executable,"-I","-B",str(HERE/"eco-worker.py"),str(self.eco)],request,2.0)
@@ -79,5 +79,5 @@ class Corridor:
    # Memory transaction: only a fully accepted temporary candidate updates last; no files written.
    success=err is None
    if success:self.last=sha(result)
-   record={"schema":"newapi.integration.receipt/1","contract_sha256":self.contract_hash,"pacto_static_sha256":self.static["receipt_sha256"],"scenario":scenario,"state":"fixture_passed" if success else "abstain","error":err,"steps":steps,"input_sha256":sha(request) if not err=="input_schema" else None,"result":result if success else None,"result_sha256":self.last if success else None,"before_candidate_sha256":before,"after_candidate_sha256":self.last,"rollback_preserved":not success and self.last==before,"rollback_explicit":roll,"promoted":False}
+   record={"schema":"newapi.integration.receipt/1","contract_sha256":self.contract_hash,"pacto_static_sha256":self.static["receipt_sha256"],"scenario":scenario if isinstance(scenario,str) and scenario in SCENARIOS else "invalid","state":"fixture_passed" if success else "abstain","error":err,"steps":steps,"input_sha256":sha(request) if not err=="input_schema" else None,"result":result if success else None,"result_sha256":self.last if success else None,"before_candidate_sha256":before,"after_candidate_sha256":self.last,"rollback_preserved":not success and self.last==before,"rollback_explicit":roll,"promoted":False}
    record["receipt_sha256"]=result_hash(record);return record

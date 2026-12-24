@@ -1,0 +1,441 @@
+{
+  "original": {
+    "huge_positive": {
+      "passed": false,
+      "exception": "OverflowError",
+      "error": "int too large to convert to float"
+    },
+    "huge_negative": {
+      "passed": false,
+      "exception": "OverflowError",
+      "error": "int too large to convert to float"
+    },
+    "boolean": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "beyond_limit": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "NaN": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "infinity": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "invalid_scenario_dict": {
+      "passed": false,
+      "exception": "TypeError",
+      "error": "unhashable type: 'dict'"
+    },
+    "invalid_scenario_nonfinite": {
+      "passed": false,
+      "exception": "ValueError",
+      "error": "Out of range float values are not JSON compliant: nan"
+    },
+    "unknown_name": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "valid_boundary": {
+      "passed": true
+    },
+    "http_huge_number": {
+      "passed": false,
+      "exception": "RemoteDisconnected",
+      "error": "Remote end closed connection without response"
+    },
+    "http_huge_negative": {
+      "passed": false,
+      "exception": "RemoteDisconnected",
+      "error": "Remote end closed connection without response"
+    },
+    "http_valid": {
+      "passed": true,
+      "status": 200,
+      "state": "fixture_passed"
+    },
+    "worker_huge_positive": {
+      "passed": false,
+      "exit_code": 1,
+      "response": {},
+      "unhandled_traceback": true
+    },
+    "worker_huge_negative": {
+      "passed": false,
+      "exit_code": 1,
+      "response": {},
+      "unhandled_traceback": true
+    },
+    "worker_valid": {
+      "passed": true,
+      "exit_code": 0,
+      "response": {
+        "schema": "eco.summary.mm/1",
+        "version": "1.0.0",
+        "unit": "mm",
+        "mean": 1000000.0,
+        "n": 1
+      },
+      "unhandled_traceback": false
+    }
+  },
+  "patched": {
+    "huge_positive": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "huge_negative": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "boolean": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "beyond_limit": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "NaN": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "infinity": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "invalid_scenario_dict": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "invalid_scenario_nonfinite": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "unknown_name": {
+      "passed": true,
+      "state": "abstain",
+      "error": "input_schema"
+    },
+    "valid_boundary": {
+      "passed": true
+    },
+    "http_huge_number": {
+      "passed": true,
+      "status": 200,
+      "state": "abstain"
+    },
+    "http_huge_negative": {
+      "passed": true,
+      "status": 200,
+      "state": "abstain"
+    },
+    "http_valid": {
+      "passed": true,
+      "status": 200,
+      "state": "fixture_passed"
+    },
+    "worker_huge_positive": {
+      "passed": true,
+      "exit_code": 2,
+      "response": {
+        "error": "eco_contract_or_source"
+      },
+      "unhandled_traceback": false
+    },
+    "worker_huge_negative": {
+      "passed": true,
+      "exit_code": 2,
+      "response": {
+        "error": "eco_contract_or_source"
+      },
+      "unhandled_traceback": false
+    },
+    "worker_valid": {
+      "passed": true,
+      "exit_code": 0,
+      "response": {
+        "schema": "eco.summary.mm/1",
+        "version": "1.0.0",
+        "unit": "mm",
+        "mean": 1000000.0,
+        "n": 1
+      },
+      "unhandled_traceback": false
+    }
+  },
+  "regression": {
+    "checks": {
+      "pacto_abstains_production": true,
+      "actual_eco_node_numeric": true,
+      "both_workers_and_guard_passed": true,
+      "unit_mismatch_blocked_and_rollback": true,
+      "unit_mismatch_node_not_called": true,
+      "schema_error_blocked_and_rollback": true,
+      "schema_error_node_not_called": true,
+      "pin_mismatch_blocked_and_rollback": true,
+      "pin_no_worker_called": true,
+      "timeout_blocked_and_rollback": true,
+      "timeout_actual_node_attempt": true,
+      "rollback_blocked_and_rollback": true,
+      "rollback_after_both_workers": true,
+      "empty_input_abstains": true,
+      "receipt_hashes_all_exact": true,
+      "mutated_receipt_hash_differs": true,
+      "direct_node_unit_refused": true,
+      "direct_node_schema_refused": true,
+      "http_contract_real": true,
+      "http_real_fixture": true,
+      "http_wrong_origin_rejected": true
+    },
+    "passed": true,
+    "count": 21,
+    "contract": {
+      "contract": {
+        "schema": "newapi.eco.bridge/1",
+        "version": "1.0.0",
+        "producer": {
+          "motor": "ECO",
+          "version": "0.1.0",
+          "source_sha256": "1e6472f392426431f388c0f0b1fdb1ce8bbfdbe93d09870c5796054801f13281",
+          "contract_sha256": "9ebe35f0c8e3c0a980f76acb40d48647aaa3927d458fac74bf38d67a0c68811f",
+          "worker_sha256": "d76ae50550efef59dcd98f92159f9b9b539541dd1658322a2f1c8dce1306d2a0",
+          "runtime": "Python"
+        },
+        "consumer": {
+          "function": "convert",
+          "version": "1.0.0",
+          "source_sha256": "679385def420ecac31c9ecdbab0748cd5ad7c6bdfd8e8784f52d8ca05a2f167b",
+          "runtime": "Node"
+        },
+        "input": {
+          "schema": "newapi.eco.input/1",
+          "unit": "mm",
+          "max_values": 64,
+          "max_abs": 1000000
+        },
+        "edge": {
+          "schema": "eco.summary.mm/1",
+          "unit": "mm",
+          "fields": [
+            "mean",
+            "n",
+            "schema",
+            "unit",
+            "version"
+          ]
+        },
+        "output": {
+          "schema": "newapi.length.summary/1",
+          "unit": "cm",
+          "fields": [
+            "mean_cm",
+            "n",
+            "schema",
+            "unit",
+            "version"
+          ]
+        },
+        "scope": "authorized synthetic fixture only; no activation"
+      },
+      "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+      "pacto": {
+        "engine_sha256": "2c68379379bb8dfe9fc6239beda292208cba44d6e9821222da2a0d1f56a82f9b",
+        "state": "abstain",
+        "sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "nodes": {
+          "converter": {
+            "state": "abstain",
+            "reasons": [
+              "capability_scope_unproved:eco",
+              "dependency_blocked:eco",
+              "license_missing_or_unapproved",
+              "no_trusted_scope_proof"
+            ]
+          },
+          "eco": {
+            "state": "abstain",
+            "reasons": [
+              "license_missing_or_unapproved",
+              "no_trusted_scope_proof"
+            ]
+          }
+        }
+      },
+      "mode": "fixture_only"
+    },
+    "receipts": [
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "normal",
+        "state": "fixture_passed",
+        "error": null,
+        "steps": {
+          "eco": "passed",
+          "contract": "passed",
+          "node": "passed"
+        },
+        "input_sha256": "df21857811293b58466c449d3525a978b21d95cccb9ceec80ff9a96436c070c1",
+        "result": {
+          "producer": {
+            "schema": "eco.summary.mm/1",
+            "version": "1.0.0",
+            "unit": "mm",
+            "mean": 25.0,
+            "n": 4
+          },
+          "consumer": {
+            "schema": "newapi.length.summary/1",
+            "version": "1.0.0",
+            "unit": "cm",
+            "mean_cm": 2.5,
+            "n": 4
+          }
+        },
+        "result_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "before_candidate_sha256": null,
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": false,
+        "rollback_explicit": false,
+        "promoted": false,
+        "receipt_sha256": "2e1bf2d1a328e14593ba8ee4d464562b393539016aef11f4e0306e275be6a5ab"
+      },
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "unit_mismatch",
+        "state": "abstain",
+        "error": "unit_mismatch",
+        "steps": {
+          "eco": "passed",
+          "contract": "failed",
+          "node": "blocked"
+        },
+        "input_sha256": "65ce50f9a41acf796dcd219b5aa450088e8c82195e173bf4a4ef93abf095b9b1",
+        "result": null,
+        "result_sha256": null,
+        "before_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": true,
+        "rollback_explicit": false,
+        "promoted": false,
+        "receipt_sha256": "7f7d74f54d611c8086acb0104e873d42b55c6c1d4babd5dbc5cf426baaf55257"
+      },
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "schema_error",
+        "state": "abstain",
+        "error": "schema_mismatch",
+        "steps": {
+          "eco": "passed",
+          "contract": "failed",
+          "node": "blocked"
+        },
+        "input_sha256": "65ce50f9a41acf796dcd219b5aa450088e8c82195e173bf4a4ef93abf095b9b1",
+        "result": null,
+        "result_sha256": null,
+        "before_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": true,
+        "rollback_explicit": false,
+        "promoted": false,
+        "receipt_sha256": "a4fc6d97cdbda2b2b75d55849b81b15c717b246060881cf37473e13b2a5db082"
+      },
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "pin_mismatch",
+        "state": "abstain",
+        "error": "artifact_pin",
+        "steps": {
+          "eco": "blocked",
+          "contract": "blocked",
+          "node": "blocked"
+        },
+        "input_sha256": "65ce50f9a41acf796dcd219b5aa450088e8c82195e173bf4a4ef93abf095b9b1",
+        "result": null,
+        "result_sha256": null,
+        "before_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": true,
+        "rollback_explicit": false,
+        "promoted": false,
+        "receipt_sha256": "99fefa565fb745982e7913840a54a73e4204bd174b4156e690fd9bf8e61230d9"
+      },
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "timeout",
+        "state": "abstain",
+        "error": "timeout",
+        "steps": {
+          "eco": "passed",
+          "contract": "passed",
+          "node": "failed"
+        },
+        "input_sha256": "65ce50f9a41acf796dcd219b5aa450088e8c82195e173bf4a4ef93abf095b9b1",
+        "result": null,
+        "result_sha256": null,
+        "before_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": true,
+        "rollback_explicit": false,
+        "promoted": false,
+        "receipt_sha256": "cc8817ae60aad7bf3021701b13359d678bb249e9dfd32f17064fa0042885e1d7"
+      },
+      {
+        "schema": "newapi.integration.receipt/1",
+        "contract_sha256": "ad3101ae5b4ab4803d6a14f8fb3032b05672de1c6ab21fe8161b7ccfbb662d2e",
+        "pacto_static_sha256": "725d58fb8e2e000a91243b84da48512472f3a61381b92752e86784835a21528d",
+        "scenario": "rollback",
+        "state": "abstain",
+        "error": "rollback_requested",
+        "steps": {
+          "eco": "passed",
+          "contract": "passed",
+          "node": "passed"
+        },
+        "input_sha256": "65ce50f9a41acf796dcd219b5aa450088e8c82195e173bf4a4ef93abf095b9b1",
+        "result": null,
+        "result_sha256": null,
+        "before_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "after_candidate_sha256": "782fd53c7bdcd5c56bc05b5a8aef4de20a0fc04b41f3895c0ad4c2e7ebb77331",
+        "rollback_preserved": true,
+        "rollback_explicit": true,
+        "promoted": false,
+        "receipt_sha256": "de9aa5a72da27b302f8aba744db11539feb8d4018178b1ee11039092bad64f6c"
+      }
+    ],
+    "scope": "actual pinned ECO Python and fixed Node consumer using bounded JSON; temporary memory results only; no product promotion"
+  },
+  "base_commits": {
+    "New-API": "d20353093bad3a62e15916191325a1e465505647",
+    "MOTRIZ-ECO": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+    "MOTRIZ-PACTO": "f45c321d0f52a65fa420fc2e84634b5d180f49d1"
+  },
+  "scope": "Candidato local isolado; teste de entrada nativa e HTTP loopback; sem CMP, homologação geral, produção, promoção nem alteração GitHub/PC."
+}
