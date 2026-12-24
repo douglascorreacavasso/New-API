@@ -1,0 +1,43 @@
+test_action_mismatch (__main__.Guards.test_action_mismatch) ... ok
+test_actual_driver_commands_in_memory (__main__.Guards.test_actual_driver_commands_in_memory) ... ok
+test_cancel_after_create (__main__.Guards.test_cancel_after_create) ... ok
+test_cancel_before_mutation (__main__.Guards.test_cancel_before_mutation) ... ok
+test_confirmed_absent_create_once (__main__.Guards.test_confirmed_absent_create_once) ... ok
+test_create_pin_missing (__main__.Guards.test_create_pin_missing) ... ok
+test_create_port_conflict (__main__.Guards.test_create_port_conflict) ... ok
+test_duplicate_mount_owner (__main__.Guards.test_duplicate_mount_owner) ... ok
+test_engine_unavailable_is_not_absence (__main__.Guards.test_engine_unavailable_is_not_absence) ... ok
+test_error_inspect_not_absence (__main__.Guards.test_error_inspect_not_absence) ... ok
+test_error_ls_not_absence (__main__.Guards.test_error_ls_not_absence) ... ok
+test_existing_bad_image (__main__.Guards.test_existing_bad_image) ... ok
+test_existing_bad_mount (__main__.Guards.test_existing_bad_mount) ... ok
+test_existing_bad_port (__main__.Guards.test_existing_bad_port) ... ok
+test_existing_created (__main__.Guards.test_existing_created) ... ok
+test_existing_host_network (__main__.Guards.test_existing_host_network) ... ok
+test_existing_privileged (__main__.Guards.test_existing_privileged) ... ok
+test_existing_unexpected_state (__main__.Guards.test_existing_unexpected_state) ... ok
+test_launch_only_stopped (__main__.Guards.test_launch_only_stopped) ... ok
+test_malformed_inventory (__main__.Guards.test_malformed_inventory) ... ok
+test_missing_confirm (__main__.Guards.test_missing_confirm) ... ok
+test_new_api_http (__main__.Guards.test_new_api_http) ... ok
+test_no_credentials_or_external_ready (__main__.Guards.test_no_credentials_or_external_ready) ... ok
+test_no_install (__main__.Guards.test_no_install) ... ok
+test_no_restart_running_broken_engine (__main__.Guards.test_no_restart_running_broken_engine) ... ok
+test_parent_mount_owner (__main__.Guards.test_parent_mount_owner) ... ok
+test_path_aliases (__main__.Guards.test_path_aliases) ... ok
+test_paths_missing (__main__.Guards.test_paths_missing) ... ok
+test_root_mount_owner (__main__.Guards.test_root_mount_owner) ... ok
+test_running_noop (__main__.Guards.test_running_noop) ... ok
+test_running_unhealthy_no_restart (__main__.Guards.test_running_unhealthy_no_restart) ... ok
+test_sleeping_engine_not_absence (__main__.Guards.test_sleeping_engine_not_absence) ... ok
+test_stale_state_no_create (__main__.Guards.test_stale_state_no_create) ... ok
+test_start_port_conflict (__main__.Guards.test_start_port_conflict) ... ok
+test_status_unknown (__main__.Guards.test_status_unknown) ... ok
+test_uncertain_create_does_not_retry (__main__.Guards.test_uncertain_create_does_not_retry) ... ok
+test_uncertain_start_does_not_retry (__main__.Guards.test_uncertain_start_does_not_retry) ... ok
+test_valid_existing_start (__main__.Guards.test_valid_existing_start) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.120s
+
+OK
