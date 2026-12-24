@@ -1,0 +1,18 @@
+{
+  "schema": "new-api.contract-editor-recovery.public/1",
+  "source_commit": "37da9d3a19ddb030a1fd24359d58b3ae32eb786c",
+  "historical_v02_found": false,
+  "scope": "isolated synthetic editor opt-in, no stable release and no R3 merge",
+  "http_passed": 28,
+  "http_total": 28,
+  "ui_passed": 13,
+  "ui_total": 14,
+  "base_regression_passed": 10,
+  "portable_recovery_tests_passed": 5,
+  "network_gate_passed": false,
+  "external_browser_security_requests": 8,
+  "network_service_called": false,
+  "persistence": "session memory only",
+  "prototypes_unchanged": 35,
+  "candidate_not_promoted": true
+}
