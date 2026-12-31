@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Preserve the exact Git-blob pin used by the native RIP adapter on Windows.
+programa/candidato/server.py text eol=lf
