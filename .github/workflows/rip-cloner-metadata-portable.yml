@@ -1,0 +1,26 @@
+name: New API — contrato de metadados RIP
+on:
+  pull_request:
+    paths:
+      - 'programa/candidato/rip_cloner_api.py'
+      - 'programa/candidato/server.py'
+      - 'programa/candidato/test_rip_cloner_metadata_portable.py'
+      - '.github/workflows/rip-cloner-metadata-portable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s programa/candidato -p test_rip_cloner_metadata_portable.py -v

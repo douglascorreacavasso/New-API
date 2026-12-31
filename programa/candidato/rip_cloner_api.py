@@ -15,6 +15,7 @@ RIP_SHA="8bcf0f74bec80087bb46e96e84a376e375612cddfac54d6988e4af3031643605"
 SERVER_BLOB="ba45c9cf06da484a3917868fe9a41106e1dfb71f"
 MAX_FILES=64;MAX_SIZE=10**12;MAX_BODY=16384
 NAME=re.compile(r"[\w .()[\]-]{1,80}\Z",re.UNICODE)
+DEVICE_NAME=re.compile(r"(?:con|prn|aux|nul|com[0-9]|lpt[0-9])\Z",re.I)
 PROTECTED=re.compile(r"nerael|arch[ _-]*neural|cerebro|credentials?|credenciais?|secrets?|senhas?|passwords?|tokens?|private[ _-]*keys?|conversas?|sessions?|cookies?|[.]git|[.]ssh|[.]env|armas?|weapon|missil|missile|drone.*(?:ataque|attack)",re.I)
 
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode()
@@ -43,9 +44,18 @@ def metadata(files):
         if not isinstance(path,str) or not 0<len(path)<=160 or "\\" in path or ":" in path or path.startswith("/") or PROTECTED.search(path):
             raise PermissionError("protected or absolute path")
         parts=path.split("/")
-        if not all(NAME.fullmatch(c) and c not in (".","..") and c.strip()==c for c in parts):
-            raise ValueError("invalid relative metadata name")
-        key=unicodedata.normalize("NFC",path).casefold()
+        # RIP target is Windows; case/compatibility aliases must not create
+        # distinct metadata rows for an ambiguous or reserved Windows name.
+        canonical_parts=[unicodedata.normalize("NFKC",c) for c in parts]
+        canonical_path="/".join(canonical_parts)
+        if PROTECTED.search(canonical_path):
+            raise PermissionError("protected normalized name")
+        if any(not NAME.fullmatch(c) or not NAME.fullmatch(n) or c in (".","..") or
+               n in (".","..") or c.strip()!=c or n.strip()!=n or c.endswith(".") or n.endswith(".") or
+               DEVICE_NAME.fullmatch(n.split(".",1)[0].rstrip())
+               for c,n in zip(parts,canonical_parts)):
+            raise ValueError("ambiguous or reserved Windows metadata name")
+        key=canonical_path.casefold()
         if key in seen:raise ValueError("duplicate metadata path")
         if type(size) is not int or not 0<=size<=MAX_SIZE:raise ValueError("invalid size")
         seen.add(key);total+=size
